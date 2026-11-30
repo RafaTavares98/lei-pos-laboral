@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-28",
+  "atualizado": "2026-11-30",
   "eventos": [
     {
       "id": "isla-torneios-26",
@@ -30,6 +30,55 @@
       "link": "https://www.islagaia.pt/pt/agenda-de-eventos/conversas-dificeis-como-dizer-o-que-precisa-de-ser-dito"
     },
     {
+      "id": "isla-abertura-26",
+      "t": "Sessão Solene de Abertura do Ano Letivo 2026/27",
+      "d": "2026-12-18",
+      "local": "ISLA Gaia",
+      "cat": "isla",
+      "x": "Cerimónia oficial de abertura do ano letivo, com toda a comunidade do ISLA.",
+      "link": "https://www.islagaia.pt/pt/agenda-de-eventos/sessao-solene-de-abertura-do-ano-letivo-2026-27"
+    },
+    {
+      "id": "isla-wcqr-27",
+      "t": "WCQR 2027 · 11.ª Conferência Mundial sobre Investigação Qualitativa",
+      "d": "2027-01-19",
+      "fim": "2027-01-21",
+      "local": "ISLA Gaia",
+      "cat": "isla",
+      "x": "Conferência internacional sobre investigação qualitativa, acolhida no ISLA. Interessa a quem pensa fazer investigação ou estudos com utilizadores.",
+      "link": "https://www.islagaia.pt/pt/agenda-de-eventos/wcqr-11a-conferencia-mundial-sobre-investigacao-qualitativa"
+    },
+    {
+      "id": "sinfo-27",
+      "t": "SINFO 34 · Semana de Informática do Técnico",
+      "d": "2027-02-15",
+      "fim": "2027-02-19",
+      "local": "Lisboa · Técnico Innovation Center",
+      "cat": "conf",
+      "x": "Uma semana gratuita de palestras, workshops e feira de empresas organizada por estudantes do IST. Ótima para contactos com empresas de tecnologia.",
+      "link": "https://sinfo.org/"
+    },
+    {
+      "id": "enei-27",
+      "t": "ENEI 2027 · Encontro Nacional de Estudantes de Informática",
+      "d": "2027-04-01",
+      "semData": true,
+      "local": "Faro",
+      "cat": "conf",
+      "x": "Palestras, workshops e feira de empresas feitos por e para estudantes de Informática. A data ainda não foi anunciada.",
+      "link": "https://eneiconf.pt/"
+    },
+    {
+      "id": "isla-founders-lab-27",
+      "t": "Founders Lab",
+      "d": "2027-04-12",
+      "fim": "2027-04-16",
+      "local": "ISLA Gaia",
+      "cat": "isla",
+      "x": "Programa Intensivo Misto (BIP Erasmus+) com estudantes de várias instituições europeias, ligado à criação de projetos e startups. Vê a página para as condições de participação.",
+      "link": "https://www.islagaia.pt/pt/agenda-de-eventos/founders-lab"
+    },
+    {
       "id": "tecstorm-27",
       "t": "TecStorm’27",
       "d": "2027-04-16",
@@ -52,14 +101,14 @@
       "link": "https://2027.pycon.pt/"
     },
     {
-      "id": "enei-27",
-      "t": "ENEI 2027 · Encontro Nacional de Estudantes de Informática",
-      "d": "2027-04-01",
-      "semData": true,
-      "local": "Faro",
-      "cat": "conf",
-      "x": "Palestras, workshops e feira de empresas feitos por e para estudantes de Informática. A data ainda não foi anunciada.",
-      "link": "https://eneiconf.pt/"
+      "id": "isla-cyberwars-27",
+      "t": "CyberWars 2.0",
+      "d": "2027-04-26",
+      "fim": "2027-04-30",
+      "local": "ISLA Gaia",
+      "cat": "isla",
+      "x": "Programa Intensivo Misto (BIP Erasmus+) com estudantes de várias instituições europeias. Vê a página do evento para o tema e as condições de participação.",
+      "link": "https://www.islagaia.pt/pt/agenda-de-eventos/cyberwars-2-0"
     },
     {
       "id": "jnation-27",
