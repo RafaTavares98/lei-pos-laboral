@@ -827,7 +827,7 @@ let EVENTS = [
   {"uc": "fbd", "d": "2026-12-04", "s": "19:00", "e": "21:00", "t": "Mini-teste", "k": "Teste", "x": "Na aula de SQL III (JOIN). Formativo: não conta para a nota.", "tags": ["formativo"], "link": "https://moodle.ensinolusofona.pt/course/view.php?id=26209"},
   {"uc": "alg", "d": "2026-12-09", "s": "19:00", "e": "21:00", "t": "2.ª avaliação", "k": "Teste", "x": "2.º teste. No mesmo dia há o teste global, só para quem não fez o 1.º teste."},
   {"uc": "fbd", "d": "2027-01-10", "t": "Trabalho prático · entrega final", "k": "Entrega", "x": "DDL, dados, consultas e relatório.", "tags": ["70% do TP", "TP vale 35%"]},
-  {"uc": "fis", "d": "2027-01-13", "s": "19:00", "e": "21:00", "t": "Teste (A data pode sofrer alterações)", "k": "Teste", "x": "2.º teste. No mesmo dia há o teste global, só para quem não fez o 1.º teste. Levar documento de identificação com fotografia. Calculadora não gráfica permitida.", "tags": ["mín. 8,0"]},
+  {"uc": "fis", "d": "2027-01-14", "s": "19:00", "e": "21:00", "t": "Teste", "k": "Teste", "x": "2.º teste. No mesmo dia há o teste global, só para quem não fez o 1.º teste. Levar documento de identificação com fotografia. Calculadora não gráfica permitida.", "tags": ["mín. 8,0"]},
   {"uc": "ac", "d": "2027-01-14", "s": "19:00", "e": "21:00", "t": "Teste", "k": "Teste", "x": "No Moodle aparece 14-01-2026 por engano: é em 2027.", "tags": ["50% da nota"]},
   {"uc": "fbd", "d": "2027-01-15", "s": "19:00", "e": "22:40", "t": "Defesa do TP", "k": "Defesa", "x": "Defesas no Bloco B. Na mesma aula: revisão e teste-modelo."},
   {"uc": "fp", "d": "2027-01-27", "s": "19:00", "e": "20:40", "t": "Teste final", "k": "Teste", "x": "Datas da apresentação/defesa dos trabalhos finais ainda por definir."},
@@ -844,7 +844,7 @@ const EMBED = EVENTS.slice();
 // a folha separa etiquetas por vírgulas: "mín. 8,0" chega partido em "mín. 8" + "0" — volta a juntar
 function fixTags(e){ if(!e.tags || !e.tags.length) return e; const t = []; e.tags.forEach(g=>{ const p = t[t.length-1]; if(p && /\d$/.test(p) && /^\d+$/.test(g)) t[t.length-1] = p + "," + g; else t.push(g); }); return Object.assign({}, e, { tags: t }); }
 // datas antigas que já não existem: nunca aparecem, venham de onde vierem (cópias guardadas, folha antiga)
-const REMOVIDAS = ["alg|2026-12-02", "fbd|2027-02-05", "fp|2027-01-20"];
+const REMOVIDAS = ["alg|2026-12-02", "fbd|2027-02-05", "fp|2027-01-20", "fis|2027-01-13"];
 function mergeEv(a, b){ const m = new Map(); a.concat(b).map(fixTags).filter(e=>REMOVIDAS.indexOf(e.uc+"|"+e.d)===-1).forEach(e=>m.set([e.uc,e.d,e.t].join("|"), e)); return Array.from(m.values()).map(notaEv).sort((x,y)=>(x.d+(x.s||"")).localeCompare(y.d+(y.s||""))); }
 /* avaliações formativas: acrescenta "(não conta para nota)" ao título mostrado */
 function notaEv(e){
