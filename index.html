@@ -502,6 +502,21 @@ footer b{color:var(--term);font-weight:600;font-family:var(--mono)}
 @media (min-width:1100px){body.larga .sem2g .uccard{--n:6}}
 .ucects{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:2px 9px;margin:2px 0 4px}
 .uccard b{line-height:1.25}
+/* dias sem aulas / férias / épocas de avaliação */
+.ag-day{--pz:transparent}
+.ag-day.pz-ferias{--pz:#E8788A}.ag-day.pz-feriado{--pz:#E5484D}.ag-day.pz-pausa{--pz:#E0A030}.ag-day.pz-epoca{--pz:#8E7CF0}
+.ag-day[class*="pz-"]{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--pz) 16%,transparent) 0 7px,color-mix(in srgb,var(--pz) 9%,transparent) 7px 14px);border-color:color-mix(in srgb,var(--pz) 35%,transparent)}
+.ag-day.pz-epoca{background:color-mix(in srgb,var(--pz) 11%,transparent)}
+.ag-pz{margin-top:auto;align-self:flex-start;font-size:11px;font-weight:700;color:var(--pz);background:color-mix(in srgb,var(--pz) 16%,transparent);border-radius:6px;padding:2px 6px}
+.ag-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12px;color:var(--muted)}
+.ag-leg span{display:inline-flex;align-items:center;gap:6px}
+.ag-leg i{width:12px;height:12px;border-radius:4px;background:var(--pz)}
+.ag-leg .pz-ferias{--pz:#E8788A}.ag-leg .pz-feriado{--pz:#E5484D}.ag-leg .pz-pausa{--pz:#E0A030}.ag-leg .pz-epoca{--pz:#8E7CF0}
+.ag-pzbox{--pz:#E8788A;display:flex;flex-direction:column;gap:2px;margin:2px 0 10px;padding:10px 12px;border-radius:12px;border-left:4px solid var(--pz);background:color-mix(in srgb,var(--pz) 13%,transparent)}
+.ag-pzbox.pz-feriado{--pz:#E5484D}.ag-pzbox.pz-pausa{--pz:#E0A030}.ag-pzbox.pz-epoca{--pz:#8E7CF0}
+.ag-pzbox b{color:var(--ink);font-size:14.5px}.ag-pzbox span{color:var(--muted);font-size:13px}
+@media (max-width:760px){.ag-pz{display:none}.ag-leg{font-size:11.5px;gap:4px 12px}}
+body.ag-fit .ag-leg{margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- vista Agenda ---------- */
@@ -2151,7 +2166,10 @@ const Agenda = (function(){
     var d = parse(sel), lst = doDia(sel), n = diff(d);
     var t = n === 0 ? "Hoje" : n === 1 ? "Amanhã" : n === -1 ? "Ontem" : WDL[d.getDay()].split("-")[0];
     var h = '<div class="ag-card ag-dia"><div class="ag-h"><h3>' + t + ' · ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + '</h3></div>';
-    if(!lst.length) return h + '<p class="ag-vazio">Nada marcado para este dia.</p></div>';
+    var pz = pausa(sel);
+    if(pz && (d.getDay() === 0 || d.getDay() === 6) && pz.k !== "feriado") pz = null;
+    if(pz) h += '<div class="ag-pzbox pz-' + pz.k + '"><b>' + esc(pz.t) + '</b><span>' + (pz.k === "epoca" ? "Período de testes e exames" : "Não há aulas neste dia") + (pz.f ? ' · ' + parse(pz.i).getDate() + ' ' + MON[parse(pz.i).getMonth()] + ' a ' + parse(pz.f).getDate() + ' ' + MON[parse(pz.f).getMonth()] : '') + '</span></div>';
+    if(!lst.length) return h + (pz ? '' : '<p class="ag-vazio">Nada marcado para este dia.</p>') + '</div>';
     return h + '<div class="ag-tl">' + lst.map(function(e){
       var past = target(e) < new Date();
       return '<div class="ag-ev' + (past ? " past" : "") + '" style="--c:' + col(e.uc) + '"><span class="ag-ev-dot"></span><div>' +
@@ -2164,6 +2182,33 @@ const Agenda = (function(){
     }).join("") + '</div></div>';
   }
 
+  /* dias sem aulas, férias e épocas de avaliação (Calendário Escolar ISLA 2026/27, 1.º ano) */
+  var PAUSAS = [
+    { i:"2026-12-21", f:"2027-01-01", k:"ferias", t:"Férias de Natal" },
+    { i:"2026-12-25", k:"feriado", t:"Natal" },
+    { i:"2027-01-01", k:"feriado", t:"Ano Novo" },
+    { i:"2027-02-01", f:"2027-02-12", k:"epoca", t:"1.ª época de avaliação (1.º semestre)" },
+    { i:"2027-03-22", f:"2027-04-02", k:"ferias", t:"Férias da Páscoa" },
+    { i:"2027-03-26", k:"feriado", t:"Sexta-feira Santa" },
+    { i:"2027-04-25", k:"feriado", t:"25 de Abril" },
+    { i:"2027-05-01", k:"feriado", t:"Dia do Trabalhador" },
+    { i:"2027-05-03", f:"2027-05-07", k:"pausa", t:"Sem aulas (interrupção letiva)" },
+    { i:"2027-05-27", k:"feriado", t:"Corpo de Deus" },
+    { i:"2027-05-28", k:"pausa", t:"Sem aulas (interrupção letiva)" },
+    { i:"2027-06-10", k:"feriado", t:"Dia de Portugal" },
+    { i:"2027-06-11", k:"pausa", t:"Sem aulas (interrupção letiva)" },
+    { i:"2027-06-24", k:"feriado", t:"São João (feriado municipal de Gaia)" },
+    { i:"2027-06-25", k:"pausa", t:"Sem aulas (interrupção letiva)" },
+    { i:"2027-07-05", f:"2027-07-16", k:"epoca", t:"1.ª época de avaliação (2.º semestre)" },
+    { i:"2027-09-06", f:"2027-09-17", k:"epoca", t:"Época de recurso" }
+  ];
+  var PAUSA_TXT = { ferias:"Férias", feriado:"Feriado", pausa:"Sem aulas", epoca:"Exames" };
+  function pausa(k){                       // o feriado ganha às férias no mesmo dia
+    var hit = null;
+    PAUSAS.forEach(function(p){ if(k >= p.i && k <= (p.f || p.i) && (!hit || p.k === "feriado")) hit = p; });
+    return hit;
+  }
+
   function calendario(){
     var y = mes.getFullYear(), m = mes.getMonth();
     var ini = new Date(y, m, 1), off = (ini.getDay() + 6) % 7, start = new Date(y, m, 1 - off);
@@ -2174,12 +2219,15 @@ const Agenda = (function(){
     for(var i = 0; i < semanas * 7; i++){
       var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = key(d), lst = doDia(k);
       var cls = "ag-day" + (d.getMonth() !== m ? " fora" : "") + (k === key(hoje) ? " hoje" : "") + (k === sel ? " sel" : "") + (lst.length ? " tem" : "") + (d.getDay() === 0 || d.getDay() === 6 ? " fds" : "");
-      h += '<button type="button" class="' + cls + '" data-d="' + k + '" aria-label="' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + (lst.length ? ', ' + lst.length + (lst.length === 1 ? ' avaliação' : ' avaliações') : '') + '"><span class="ag-n">' + d.getDate() + '</span>' +
+      var pz = pausa(k), fds = d.getDay() === 0 || d.getDay() === 6;
+      if(pz && !(fds && pz.k !== "feriado")) cls += " pz-" + pz.k; else pz = null;
+      h += '<button type="button" class="' + cls + '" data-d="' + k + '" aria-label="' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + (pz ? ', ' + pz.t : '') + (lst.length ? ', ' + lst.length + (lst.length === 1 ? ' avaliação' : ' avaliações') : '') + '"' + (pz ? ' title="' + esc(pz.t) + '"' : '') + '><span class="ag-n">' + d.getDate() + '</span>' +
+        (pz && !lst.length ? '<span class="ag-pz">' + PAUSA_TXT[pz.k] + '</span>' : '') +
         (lst.length ? '<span class="ag-dots">' + lst.map(function(e){ return '<i style="--c:' + col(e.uc) + '"></i>'; }).join("") + '</span>' +
           '<span class="ag-chips">' + lst.slice(0, 2).map(function(e){ return '<span style="--c:' + col(e.uc) + '"><b>' + AB[e.uc] + '</b> ' + esc(e.t) + '</span>'; }).join("") + (lst.length > 2 ? '<em>+' + (lst.length - 2) + '</em>' : '') + '</span>' : '') +
         '</button>';
     }
-    return h + '</div></div>';
+    return h + '</div><div class="ag-leg"><span class="pz-ferias"><i></i>Férias</span><span class="pz-feriado"><i></i>Feriado</span><span class="pz-pausa"><i></i>Sem aulas</span><span class="pz-epoca"><i></i>Época de avaliação</span></div></div>';
   }
 
   function cadeiras(){
