@@ -576,6 +576,23 @@ body.ag-fit .ag-leg{margin-top:8px}
 .hor-av{color:#B42318!important;background:rgba(255,255,255,.88)!important}
 .hor-d i{width:8px!important;height:8px!important}
 .hor-nav .ag-nb:disabled{opacity:.35;cursor:not-allowed}
+/* horário: um só painel, menos caixas */
+.hor-card{gap:18px!important;padding:22px 24px!important}
+.hor-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.hor-top h2{margin:0;font:800 24px/1.1 var(--display);color:var(--ink)}
+.hor-agora{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.hor-agora:empty{display:none}
+.hor-agora b{color:var(--ink)}
+.hor-col>header{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px 2px!important;border-bottom:2px solid transparent!important;border-radius:0!important}
+.hor-col.hoje>header{border-bottom-color:var(--accent)!important}
+.hor-col>header span{font-size:14px}
+.hor-grid{gap:14px!important}
+.hor-b{box-shadow:none!important;min-height:112px!important}
+.hor-off{border:0!important;background:none!important;min-height:112px!important;font-size:13px;opacity:.8}
+.hor-off b{font-size:13.5px}
+.hor-off[class*="pz-"]{border-radius:14px!important;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--pz) 14%,transparent) 0 7px,color-mix(in srgb,var(--pz) 7%,transparent) 7px 14px)!important;opacity:1}
+.hor-nota{margin:2px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+@media (max-width:900px){.hor-card{padding:16px!important}.hor-nav{width:100%;justify-content:space-between}.hor-top h2{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- vista Agenda ---------- */
@@ -827,14 +844,15 @@ body.ag-fit .ag-chips span{-webkit-line-clamp:2}
   </div>
 
   <div class="view" id="view-hor" role="tabpanel" aria-labelledby="tab-hor" hidden>
-    <section class="panel hor-head">
-      <div><h2>Horário</h2><p>1.º ano · LEI pós-laboral · aulas das 19h00 às 22h40</p></div>
-      <div class="hor-nav"><button type="button" class="ag-nb" data-hn="hoje">Esta semana</button><button type="button" class="ag-nb" data-hn="-1" aria-label="Semana anterior">‹</button><span id="horSem"></span><button type="button" class="ag-nb" data-hn="1" aria-label="Semana seguinte">›</button></div>
+    <section class="panel hor-card">
+      <div class="hor-top">
+        <div><h2>Horário</h2><div id="horAgora" class="hor-agora"></div></div>
+        <div class="hor-nav"><button type="button" class="ag-nb" data-hn="hoje">Esta semana</button><button type="button" class="ag-nb" data-hn="-1" aria-label="Semana anterior">‹</button><span id="horSem"></span><button type="button" class="ag-nb" data-hn="1" aria-label="Semana seguinte">›</button></div>
+      </div>
+      <div id="horDias" class="hor-dias" role="tablist" aria-label="Dia da semana"></div>
+      <div id="horGrid" class="hor-grid"></div>
+      <p class="hor-nota">1.º ano · LEI pós-laboral · 19h00–22h40 com intervalo das 20h40 às 21h00. Confirma no Moodle se houver alterações.</p>
     </section>
-    <div id="horAgora"></div>
-    <div id="horDias" class="hor-dias" role="tablist" aria-label="Dia da semana"></div>
-    <div id="horGrid" class="hor-grid"></div>
-    <p class="eve-nota">Horário do 1.º semestre segundo o planeamento do curso. Confirma sempre no Moodle se houver alterações.</p>
   </div>
 
   <div class="view" id="view-eve" role="tabpanel" aria-labelledby="tab-eve" hidden>
@@ -2034,7 +2052,6 @@ window.Hor = (function(){
     return `<div class="hor-b${av ? " av" : ""}" style="--c:${col(b.uc)}">
       <div class="hor-bt"><b>${AB_HOR[b.uc]}</b><span>${hhmm(b.i)}–${hhmm(b.f)}</span></div>
       <strong>${UC[b.uc].n}</strong>
-      ${b.intervalo ? `<small>intervalo 20h40–21h00</small>` : ""}
       <span class="hor-sala${sala ? "" : " vaz"}">📍 ${sala ? "Sala " + sala : "Sala a confirmar"}</span>
       ${av ? `<span class="hor-av">📝 ${av.t}</span>` : ""}</div>`;
   }
@@ -2058,7 +2075,7 @@ window.Hor = (function(){
         if(nx) txt = `<span class="hor-next">Próxima aula</span> <b>${UC[nx.uc].n}</b> · ${i === 0 ? "hoje" : i === 1 ? "amanhã" : WDN[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()]} às ${hhmm(nx.i)}${SALAS[nx.uc] ? " · Sala " + SALAS[nx.uc] : ""}`;
       }
     }
-    return txt ? `<div class="panel hor-now">${txt}</div>` : "";
+    return txt;
   }
   const semanaAtual = () => seg(new Date(Date.now() + (new Date().getDay() === 0 || new Date().getDay() === 6 ? 2 * 864e5 : 0)));
   const ultimaSemana = () => seg(new Date(Object.keys(HORARIO).sort().pop() + "T12:00:00"));
