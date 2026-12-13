@@ -564,6 +564,17 @@ body.ag-fit .ag-leg{margin-top:8px}
   .hor-head h2{font-size:21px}
   .hor-nav{width:100%;justify-content:space-between}
 }
+/* blocos do horário com a cor da cadeira */
+:root{--hor-ink:#FFFFFF;--hor-chip:rgba(255,255,255,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hor-ink:#141826;--hor-chip:rgba(255,255,255,.55)}}
+:root[data-theme="dark"]{--hor-ink:#141826;--hor-chip:rgba(255,255,255,.55)}
+.hor-b{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 78%,#fff))!important;border:0!important;color:var(--hor-ink)}
+.hor-b.av{box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 70%,transparent),var(--shadow)}
+.hor-bt b{color:var(--hor-ink)!important;background:var(--hor-chip)!important}
+.hor-bt span,.hor-b strong,.hor-sala{color:var(--hor-ink)!important}
+.hor-b small{color:var(--hor-ink)!important;opacity:.75}
+.hor-av{color:#B42318!important;background:rgba(255,255,255,.88)!important}
+.hor-d i{width:8px!important;height:8px!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- vista Agenda ---------- */
