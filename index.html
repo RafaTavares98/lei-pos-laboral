@@ -517,6 +517,53 @@ footer b{color:var(--term);font-weight:600;font-family:var(--mono)}
 .ag-pzbox b{color:var(--ink);font-size:14.5px}.ag-pzbox span{color:var(--muted);font-size:13px}
 @media (max-width:760px){.ag-pz{display:none}.ag-leg{font-size:11.5px;gap:4px 12px}}
 body.ag-fit .ag-leg{margin-top:8px}
+/* ---------- horário ---------- */
+.hor-head{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px}
+.hor-head h2{margin:0;font:800 24px/1.1 var(--display);color:var(--ink)}
+.hor-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.hor-nav{display:flex;align-items:center;gap:6px}
+.hor-nav #horSem{min-width:118px;text-align:center;font-weight:700;color:var(--ink);font-size:14px}
+.hor-now{flex-direction:row!important;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--muted);padding:14px 18px!important}
+.hor-now b{color:var(--ink)}
+.hor-live,.hor-next{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+.hor-next{background:var(--surface-2);color:var(--accent)}
+.hor-dias{display:none}
+.hor-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.hor-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hor-col>header{display:flex;align-items:baseline;gap:8px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.hor-col>header span{text-transform:capitalize;font-weight:700;color:var(--ink)}
+.hor-col>header b{font-weight:500;color:var(--muted);font-size:13px}
+.hor-col>header em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:var(--on-accent);background:var(--accent);padding:2px 8px;border-radius:999px}
+.hor-col.hoje>header{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.hor-b{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 14px 14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);box-shadow:var(--shadow);min-height:128px}
+.hor-b.av{background:linear-gradient(0deg,color-mix(in srgb,var(--c) 10%,transparent),color-mix(in srgb,var(--c) 10%,transparent)),var(--surface)}
+.hor-bt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hor-bt b{font:800 12px/1 var(--display);letter-spacing:.03em;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);padding:5px 8px;border-radius:8px}
+.hor-bt span{font-family:var(--mono);font-size:12.5px;color:var(--ink);font-weight:600}
+.hor-b strong{font-size:15px;line-height:1.3;color:var(--ink)}
+.hor-b small{font-size:12px;color:var(--muted)}
+.hor-sala{margin-top:auto;font-size:13px;font-weight:600;color:var(--ink)}
+.hor-sala.vaz{color:var(--muted);font-weight:500;font-style:italic}
+.hor-av{align-self:flex-start;font-size:12px;font-weight:700;color:var(--danger);background:color-mix(in srgb,var(--danger) 13%,transparent);padding:3px 8px;border-radius:8px}
+.hor-off{--pz:var(--muted);display:flex;flex-direction:column;gap:4px;padding:16px 14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:13px;min-height:128px;justify-content:center;text-align:center}
+.hor-off b{color:var(--ink);font-size:14px}
+.hor-off.pz-ferias{--pz:#E8788A}.hor-off.pz-feriado{--pz:#E5484D}.hor-off.pz-pausa{--pz:#E0A030}.hor-off.pz-epoca{--pz:#8E7CF0}
+.hor-off[class*="pz-"]{border:1px solid color-mix(in srgb,var(--pz) 40%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--pz) 14%,transparent) 0 7px,color-mix(in srgb,var(--pz) 7%,transparent) 7px 14px)}
+.hor-off[class*="pz-"] b{color:var(--pz)}
+@media (max-width:900px){
+  .hor-dias{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .hor-d{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;cursor:pointer}
+  .hor-d span{font-size:12px;text-transform:capitalize}.hor-d b{font-size:17px;color:var(--ink)}
+  .hor-d i{width:6px;height:6px;border-radius:50%;background:var(--c,transparent)}
+  .hor-d.on{border-color:var(--accent);background:var(--accent-soft)}
+  .hor-d.hoje b{color:var(--accent)}
+  .hor-grid{grid-template-columns:1fr}
+  .hor-col{display:none}.hor-col.sel{display:flex}
+  .hor-col>header{display:none}
+  .hor-b,.hor-off{min-height:0}
+  .hor-head h2{font-size:21px}
+  .hor-nav{width:100%;justify-content:space-between}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- vista Agenda ---------- */
@@ -721,6 +768,7 @@ body.ag-fit .ag-chips span{-webkit-line-clamp:2}
   <div class="navrow">
     <nav class="tabs" role="tablist" aria-label="Secções">
       <button class="tab" role="tab" id="tab-aval" aria-controls="view-aval" aria-selected="true" data-v="aval"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Avaliações</button>
+      <button class="tab" role="tab" id="tab-hor" aria-controls="view-hor" aria-selected="false" data-v="hor"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Horário</button>
       <button class="tab" role="tab" id="tab-eve" aria-controls="view-eve" aria-selected="false" data-v="eve"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l1.8 3.7 4 .6-2.9 2.8.7 4L8 11l-3.6 1.9.7-4L2.2 6.1l4-.6z"/></svg>Eventos<span class="tbadge" id="eveBadge" hidden></span></button>
       <button class="tab" role="tab" id="tab-lib" aria-controls="view-lib" aria-selected="false" data-v="lib"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 2.5h3v11h-3zM6.5 2.5h3v11h-3zM10.3 3.2l2.9-.8 2.3 10.6-2.9.8z"/></svg>Biblioteca<span class="tbadge" id="libBadge" hidden></span></button>
     </nav>
@@ -764,6 +812,17 @@ body.ag-fit .ag-chips span{-webkit-line-clamp:2}
       <div class="tl" id="list"></div>
     </section>
     </div>
+  </div>
+
+  <div class="view" id="view-hor" role="tabpanel" aria-labelledby="tab-hor" hidden>
+    <section class="panel hor-head">
+      <div><h2>Horário</h2><p>1.º ano · LEI pós-laboral · aulas das 19h00 às 22h40</p></div>
+      <div class="hor-nav"><button type="button" class="ag-nb" data-hn="hoje">Esta semana</button><button type="button" class="ag-nb" data-hn="-1" aria-label="Semana anterior">‹</button><span id="horSem"></span><button type="button" class="ag-nb" data-hn="1" aria-label="Semana seguinte">›</button></div>
+    </section>
+    <div id="horAgora"></div>
+    <div id="horDias" class="hor-dias" role="tablist" aria-label="Dia da semana"></div>
+    <div id="horGrid" class="hor-grid"></div>
+    <p class="eve-nota">Horário do 1.º semestre segundo o planeamento do curso. Confirma sempre no Moodle se houver alterações.</p>
   </div>
 
   <div class="view" id="view-eve" role="tabpanel" aria-labelledby="tab-eve" hidden>
@@ -1089,6 +1148,8 @@ function showView(v){
   document.getElementById("view-aval").hidden = v!=="aval";
   document.getElementById("view-lib").hidden = v!=="lib";
   document.getElementById("view-eve").hidden = v!=="eve";
+  document.getElementById("view-hor").hidden = v!=="hor";
+  if(v==="hor" && window.Hor) Hor.abrir();
   document.body.classList.toggle("larga", v!=="aval");
   // ao voltar às Avaliações, a agenda fica logo a ocupar o ecrã (sem um frame centrado pelo meio)
   const agEl = document.getElementById("agenda");
@@ -1099,11 +1160,11 @@ function showView(v){
 }
 document.querySelector(".tabs").addEventListener("click", ev=>{
   const t = ev.target.closest(".tab"); if(!t) return;
-  history.replaceState(null, "", t.dataset.v==="lib" ? "#biblioteca" : t.dataset.v==="eve" ? "#eventos" : location.pathname + location.search);
+  history.replaceState(null, "", t.dataset.v==="lib" ? "#biblioteca" : t.dataset.v==="eve" ? "#eventos" : t.dataset.v==="hor" ? "#horario" : location.pathname + location.search);
   showView(t.dataset.v);
   dispatchEvent(new HashChangeEvent("hashchange"));   // a agenda volta a ajustar-se ao ecrã
 });
-function vistaDoHash(){ return location.hash==="#biblioteca" ? "lib" : location.hash==="#eventos" ? "eve" : "aval"; }
+function vistaDoHash(){ return location.hash==="#biblioteca" ? "lib" : location.hash==="#eventos" ? "eve" : location.hash==="#horario" ? "hor" : "aval"; }
 addEventListener("hashchange", ()=>showView(vistaDoHash()));
 
 /* ================= biblioteca ================= */
@@ -1926,6 +1987,89 @@ function renderFresh(iso){
 }
 setInterval(function(){ const el = document.getElementById("fresh"); if(el && !el.hidden) renderFresh(el.dataset.iso); }, 60000);
 
+/* ================= horário ================= */
+// Aulas por dia: 4 tempos (19h00–19h50, 19h50–20h40, 21h00–21h50, 21h50–22h40). "" = sem aula nesse tempo.
+const HORARIO = {
+  "2026-12-14":["mat","mat","mat","mat"], "2026-12-15":["fp","fp","fp","fp"], "2026-12-16":["fis","fis","fis","fis"], "2026-12-17":["ac","ac","ac","ac"], "2026-12-18":["fbd","fbd","fbd","fbd"],
+  "2027-01-04":["mat","mat","mat","mat"], "2027-01-05":["fp","fp","fp","fp"], "2027-01-06":["fis","fis","fis","fis"], "2027-01-07":["fis","fis","ac","ac"], "2027-01-08":["fbd","fbd","fbd","fbd"],
+  "2027-01-11":["mat","mat","mat","mat"], "2027-01-12":["fp","fp","fp","fp"], "2027-01-13":["fis","fis","fis","fis"], "2027-01-14":["fis","fis","fis","fis"], "2027-01-15":["fbd","fbd","fbd","fbd"],
+  "2027-01-18":["mat","mat","mat","mat"], "2027-01-19":["fp","fp","fp","fp"], "2027-01-20":["fp","fp","fp","fp"], "2027-01-21":["mat","mat","mat","mat"], "2027-01-22":["fbd","fbd","fbd","fbd"],
+  "2027-01-25":["mat","mat","",""], "2027-01-27":["fp","fp","",""], "2027-01-29":["fbd","fbd","",""]
+};
+// Sala de cada cadeira (deixa "" enquanto não se souber)
+const SALAS = { alg:"", mat:"1.06", fbd:"0.30", fp:"0.29", fis:"1.16", ac:"0.30" };
+const TEMPOS = [["19:00","19:50"],["19:50","20:40"],["21:00","21:50"],["21:50","22:40"]];
+window.Hor = (function(){
+  const WDN = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  const k2 = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const seg = d => { const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+  const hhmm = t => t.replace(":", "h");
+  let semana = null, diaSel = null;
+  function blocos(k){               // junta tempos seguidos da mesma cadeira (sem atravessar o intervalo)
+    const t = HORARIO[k]; if(!t) return [];
+    const out = [];
+    [[0,1],[2,3]].forEach(([a, b]) => {
+      if(t[a] && t[a] === t[b]) out.push({ uc:t[a], i:TEMPOS[a][0], f:TEMPOS[b][1] });
+      else { if(t[a]) out.push({ uc:t[a], i:TEMPOS[a][0], f:TEMPOS[a][1] }); if(t[b]) out.push({ uc:t[b], i:TEMPOS[b][0], f:TEMPOS[b][1] }); }
+    });
+    // junta 19h00–20h40 + 21h00–22h40 da mesma cadeira num só bloco com intervalo
+    if(out.length === 2 && out[0].uc === out[1].uc && out[0].i === "19:00" && out[1].f === "22:40") return [{ uc:out[0].uc, i:"19:00", f:"22:40", intervalo:true }];
+    return out;
+  }
+  function avaliacaoNoDia(k, uc){ return (typeof EVENTS !== "undefined" ? EVENTS : []).find(e => e.d === k && e.uc === uc); }
+  function cartao(k, b, compacto){
+    const sala = SALAS[b.uc], av = avaliacaoNoDia(k, b.uc);
+    return `<div class="hor-b${av ? " av" : ""}" style="--c:${col(b.uc)}">
+      <div class="hor-bt"><b>${AB_HOR[b.uc]}</b><span>${hhmm(b.i)}–${hhmm(b.f)}</span></div>
+      <strong>${UC[b.uc].n}</strong>
+      ${b.intervalo ? `<small>intervalo 20h40–21h00</small>` : ""}
+      <span class="hor-sala${sala ? "" : " vaz"}">📍 ${sala ? "Sala " + sala : "Sala a confirmar"}</span>
+      ${av ? `<span class="hor-av">📝 ${av.t}</span>` : ""}</div>`;
+  }
+  function vazio(k){
+    const p = window.pausaDia ? window.pausaDia(k) : null;
+    if(p && p.k !== "epoca") return `<div class="hor-off pz-${p.k}"><b>${p.k === "feriado" ? "Feriado" : p.k === "ferias" ? "Férias" : "Sem aulas"}</b><span>${p.t}</span></div>`;
+    if(p && p.k === "epoca") return `<div class="hor-off pz-epoca"><b>Época de avaliação</b><span>Sem aulas, só testes e exames</span></div>`;
+    return `<div class="hor-off"><b>Sem aulas</b><span>Nada marcado no planeamento</span></div>`;
+  }
+  function agora(){
+    const now = new Date(), hoje = k2(now), bl = blocos(hoje);
+    const mins = now.getHours() * 60 + now.getMinutes(), m = t => +t.slice(0,2) * 60 + +t.slice(3);
+    let txt = "";
+    const cur = bl.find(b => mins >= m(b.i) && mins < m(b.f));
+    if(cur) txt = `<span class="hor-live">A decorrer</span> <b>${UC[cur.uc].n}</b> até às ${hhmm(cur.f)}${SALAS[cur.uc] ? " · Sala " + SALAS[cur.uc] : ""}`;
+    else {
+      // próxima aula (hoje ou nos próximos dias)
+      for(let i = 0; i < 60 && !txt; i++){
+        const d = new Date(now); d.setDate(d.getDate() + i); const k = k2(d);
+        const nx = blocos(k).find(b => i > 0 || m(b.i) > mins);
+        if(nx) txt = `<span class="hor-next">Próxima aula</span> <b>${UC[nx.uc].n}</b> · ${i === 0 ? "hoje" : i === 1 ? "amanhã" : WDN[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()]} às ${hhmm(nx.i)}${SALAS[nx.uc] ? " · Sala " + SALAS[nx.uc] : ""}`;
+      }
+    }
+    return txt ? `<div class="panel hor-now">${txt}</div>` : "";
+  }
+  function render(){
+    if(!semana) semana = seg(new Date(Date.now() + (new Date().getDay() === 0 || new Date().getDay() === 6 ? 2 * 864e5 : 0)));
+    const dias = [0,1,2,3,4].map(i => { const d = new Date(semana); d.setDate(d.getDate() + i); return d; });
+    const hojeK = k2(new Date());
+    if(!diaSel || !dias.some(d => k2(d) === diaSel)) diaSel = (dias.find(d => k2(d) === hojeK) ? hojeK : k2(dias[0]));
+    const fim = dias[4];
+    document.getElementById("horSem").textContent = `${dias[0].getDate()} ${MON[dias[0].getMonth()]} – ${fim.getDate()} ${MON[fim.getMonth()]}`;
+    document.getElementById("horAgora").innerHTML = agora();
+    document.getElementById("horDias").innerHTML = dias.map(d => { const k = k2(d), n = blocos(k).length;
+      return `<button type="button" role="tab" class="hor-d${k === diaSel ? " on" : ""}${k === hojeK ? " hoje" : ""}" data-hd="${k}" aria-selected="${k === diaSel}"><span>${WDN[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b>${n ? `<i style="--c:${col(blocos(k)[0].uc)}"></i>` : "<i></i>"}</button>`; }).join("");
+    document.getElementById("horGrid").innerHTML = dias.map(d => { const k = k2(d), bl = blocos(k);
+      return `<section class="hor-col${k === hojeK ? " hoje" : ""}${k === diaSel ? " sel" : ""}"><header><span>${WDN[d.getDay()]}</span><b>${d.getDate()} ${MON[d.getMonth()]}</b>${k === hojeK ? "<em>hoje</em>" : ""}</header>
+        ${bl.length ? bl.map(b => cartao(k, b)).join("") : vazio(k)}</section>`; }).join("");
+  }
+  document.addEventListener("click", ev => {
+    const n = ev.target.closest("[data-hn]"); if(n){ if(n.dataset.hn === "hoje"){ semana = null; diaSel = null; } else { semana = new Date(semana); semana.setDate(semana.getDate() + 7 * +n.dataset.hn); diaSel = null; } render(); return; }
+    const d = ev.target.closest("[data-hd]"); if(d){ diaSel = d.dataset.hd; render(); }
+  });
+  return { abrir: render };
+})();
+const AB_HOR = { alg:"ALG", mat:"MAT", fbd:"FBD", fp:"FP", fis:"FÍS", ac:"AC" };
+
 /* ================= eventos ================= */
 // Lista de reserva. Se existir eventos.json no repositório (ao lado do index.html), é esse que manda.
 // d/fim: "ano-mês-dia" · prazo: fim das inscrições · cat: isla | conf | hack | carreira · semData: true se ainda não há dia
@@ -2208,6 +2352,7 @@ const Agenda = (function(){
     PAUSAS.forEach(function(p){ if(k >= p.i && k <= (p.f || p.i) && (!hit || p.k === "feriado")) hit = p; });
     return hit;
   }
+  window.pausaDia = pausa;
 
   function calendario(){
     var y = mes.getFullYear(), m = mes.getMonth();
