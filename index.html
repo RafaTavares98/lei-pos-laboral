@@ -575,6 +575,7 @@ body.ag-fit .ag-leg{margin-top:8px}
 .hor-b small{color:var(--hor-ink)!important;opacity:.75}
 .hor-av{color:#B42318!important;background:rgba(255,255,255,.88)!important}
 .hor-d i{width:8px!important;height:8px!important}
+.hor-nav .ag-nb:disabled{opacity:.35;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- vista Agenda ---------- */
@@ -2059,8 +2060,15 @@ window.Hor = (function(){
     }
     return txt ? `<div class="panel hor-now">${txt}</div>` : "";
   }
+  const semanaAtual = () => seg(new Date(Date.now() + (new Date().getDay() === 0 || new Date().getDay() === 6 ? 2 * 864e5 : 0)));
+  const ultimaSemana = () => seg(new Date(Object.keys(HORARIO).sort().pop() + "T12:00:00"));
   function render(){
-    if(!semana) semana = seg(new Date(Date.now() + (new Date().getDay() === 0 || new Date().getDay() === 6 ? 2 * 864e5 : 0)));
+    if(!semana) semana = semanaAtual();
+    if(semana < semanaAtual()) semana = semanaAtual();            // não deixa ver semanas que já passaram
+    if(semana > ultimaSemana()) semana = ultimaSemana();          // nem semanas sem horário
+    const prev = document.querySelector('[data-hn="-1"]'), next = document.querySelector('[data-hn="1"]');
+    if(prev) prev.disabled = semana <= semanaAtual();
+    if(next) next.disabled = semana >= ultimaSemana();
     const dias = [0,1,2,3,4].map(i => { const d = new Date(semana); d.setDate(d.getDate() + i); return d; });
     const hojeK = k2(new Date());
     if(!diaSel || !dias.some(d => k2(d) === diaSel)) diaSel = (dias.find(d => k2(d) === hojeK) ? hojeK : k2(dias[0]));
