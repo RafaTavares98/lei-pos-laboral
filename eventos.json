@@ -1,16 +1,6 @@
 {
-  "atualizado": "2026-12-07",
+  "atualizado": "2026-12-14",
   "eventos": [
-    {
-      "id": "isla-torneios-26",
-      "t": "Torneios Desportivos 2026",
-      "d": "2026-11-30",
-      "fim": "2026-12-07",
-      "local": "ISLA Gaia",
-      "cat": "isla",
-      "x": "Duas jornadas: 30 de novembro e 7 de dezembro.",
-      "link": "https://www.islagaia.pt/pt/agenda-de-eventos/torneios-desportivos-2026"
-    },
     {
       "id": "isla-conversas-26",
       "t": "Conversas Difíceis: Como Dizer o que Precisa de Ser Dito",
@@ -58,6 +48,15 @@
       "cat": "conf",
       "x": "Palestras, workshops e feira de empresas feitos por e para estudantes de Informática. A data ainda não foi anunciada.",
       "link": "https://eneiconf.pt/"
+    },
+    {
+      "id": "global-azure-pt-27",
+      "t": "Global Azure Portugal 2027",
+      "d": "2027-04-10",
+      "local": "Lisboa · Microsoft Portugal",
+      "cat": "conf",
+      "x": "Dia gratuito de palestras da comunidade sobre Azure e cloud, parte do evento mundial Global Azure. Boa forma de conhecer na prática cloud, DevOps e IA na Microsoft.",
+      "link": "https://globalazure.pt"
     },
     {
       "id": "isla-founders-lab-27",
