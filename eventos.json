@@ -1,24 +1,6 @@
 {
-  "atualizado": "2026-12-14",
+  "atualizado": "2026-12-21",
   "eventos": [
-    {
-      "id": "isla-conversas-26",
-      "t": "Conversas Difíceis: Como Dizer o que Precisa de Ser Dito",
-      "d": "2026-12-15",
-      "local": "ISLA Gaia",
-      "cat": "isla",
-      "x": "Sessão sobre comunicação em situações difíceis.",
-      "link": "https://www.islagaia.pt/pt/agenda-de-eventos/conversas-dificeis-como-dizer-o-que-precisa-de-ser-dito"
-    },
-    {
-      "id": "isla-abertura-26",
-      "t": "Sessão Solene de Abertura do Ano Letivo 2026/27",
-      "d": "2026-12-18",
-      "local": "ISLA Gaia",
-      "cat": "isla",
-      "x": "Cerimónia oficial de abertura do ano letivo, com toda a comunidade do ISLA.",
-      "link": "https://www.islagaia.pt/pt/agenda-de-eventos/sessao-solene-de-abertura-do-ano-letivo-2026-27"
-    },
     {
       "id": "isla-wcqr-27",
       "t": "WCQR 2027 · 11.ª Conferência Mundial sobre Investigação Qualitativa",
@@ -38,6 +20,17 @@
       "cat": "conf",
       "x": "Uma semana gratuita de palestras, workshops e feira de empresas organizada por estudantes do IST. Ótima para contactos com empresas de tecnologia.",
       "link": "https://sinfo.org/"
+    },
+    {
+      "id": "initiate-hackathon-pt-27",
+      "t": "INITIATE Hackathon Portugal",
+      "d": "2027-03-18",
+      "fim": "2027-03-19",
+      "local": "Lisboa · Iscte",
+      "cat": "hack",
+      "prazo": "2026-12-28",
+      "x": "Hackathon presencial para estudantes do ensino superior, em equipas de 3, com desafios de dados e comunidades de energia. A equipa vencedora vai à final europeia com viagem paga.",
+      "link": "https://business-analytics-lab.iscte-iul.pt/events/hackathon-2027/"
     },
     {
       "id": "enei-27",
